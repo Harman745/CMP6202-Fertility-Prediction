@@ -34,6 +34,3 @@ Licence: https://datacatalog.worldbank.org/public-licenses
 Dataset documentation: https://www.statsmodels.org/stable/datasets/generated/fertility.html
 
 Changes: pandas serialization, ISO country filtering, wide-to-long conversion, lag and trend construction, complete-case selection. Historical estimates may be revised; these are not current forecasts.
-
-## AI assistance
-OpenAI ChatGPT assisted extensively with project design, code, analysis, figures and prose. The notebook and its outputs must be reviewed and independently verified by the student. The Moodle report contains the AI-use declaration.
