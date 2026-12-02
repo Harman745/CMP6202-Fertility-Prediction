@@ -34,3 +34,24 @@ Licence: https://datacatalog.worldbank.org/public-licenses
 Dataset documentation: https://www.statsmodels.org/stable/datasets/generated/fertility.html
 
 Changes: pandas serialization, ISO country filtering, wide-to-long conversion, lag and trend construction, complete-case selection. Historical estimates may be revised; these are not current forecasts.
+
+## Follow-up experiments (report Appendix B)
+After running all cells in the original notebook, run the following from the repository root:
+
+```sh
+python advanced_experiments.py
+```
+
+The script requires the derived `data/fertility_model_dataset.csv` produced by the notebook. It checks the 2,894 training and 788 retrospective evaluation rows, and uses expanding-window validation years 2003, 2005 and 2007. It compares hyperparameter grids for Ridge, Random Forest and histogram gradient boosting, three Ridge feature subsets, persistence and linear extrapolation. Model selection uses mean chronological validation MAE only. The 2008–2011 period was already inspected in the original experiment, so the extension is retrospective, not an independent new test.
+
+Saved numerical results from the enhanced project are included in:
+- `extension_results/tuning.csv` — reference versus grid-search validation MAE and best parameters.
+- `extension_results/ablation.csv` — feature-subset comparison.
+- `extension_results/extended_comparison.csv` — validation, training and retrospective scores.
+- `extension_results/yearly_errors.csv` — annual error and mean residual.
+- `extension_results/selected_model.txt` — selected candidate.
+
+Running the script regenerates those tables, `selected_predictions.csv` and the three Appendix B graphs (`validation_comparison.png`, `residuals.png`, `yearly_mae.png`). These generated files are not pre-committed. The selected five-feature Ridge model achieved validation MAE 0.0183737643 and retrospective MAE 0.0204365022. The three-lag variant had almost identical validation MAE. The reference Random Forest uses leaf size 1, which is outside the restricted tuning grid (2 or 6).
+
+## AI assistance
+OpenAI ChatGPT assisted with project design, Python code (including the follow-up script), analysis, visualisations, interpretation and report drafting. The student should independently run, check and understand the implementation and accurately disclose the assistance in accordance with the coursework requirements.
