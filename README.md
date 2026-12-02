@@ -52,6 +52,3 @@ Saved numerical results from the enhanced project are included in:
 - `extension_results/selected_model.txt` — selected candidate.
 
 Running the script regenerates those tables, `selected_predictions.csv` and the three Appendix B graphs (`validation_comparison.png`, `residuals.png`, `yearly_mae.png`). These generated files are not pre-committed. The selected five-feature Ridge model achieved validation MAE 0.0183737643 and retrospective MAE 0.0204365022. The three-lag variant had almost identical validation MAE. The reference Random Forest uses leaf size 1, which is outside the restricted tuning grid (2 or 6).
-
-## AI assistance
-OpenAI ChatGPT assisted with project design, Python code (including the follow-up script), analysis, visualisations, interpretation and report drafting. The student should independently run, check and understand the implementation and accurately disclose the assistance in accordance with the coursework requirements.
